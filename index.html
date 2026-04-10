@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Liza Aneja — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg:#07111C; --bg2:#0C1A27; --bg3:#101F2E;
+    --teal:#2ABFAE; --teal2:#3DD9C5;
+    --text:#D6E8F5; --text2:#8AAFC8; --text3:#4D7490;
+    --heading:#EAF4FF;
+    --border:rgba(42,191,174,0.15); --border2:rgba(42,191,174,0.28);
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4rem;background:rgba(7,17,28,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--teal);text-decoration:none;}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{font-size:0.76rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);text-decoration:none;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--teal);}
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 4rem;gap:4rem;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;left:-200px;top:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(42,191,174,0.05) 0%,transparent 65%);pointer-events:none;}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:0.7rem;font-size:0.72rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem;}
+  .hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--teal);}
+  .hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,6vw,5.5rem);font-weight:300;line-height:1.05;color:var(--heading);margin-bottom:0.4rem;}
+  .hero-name em{font-style:italic;color:var(--teal);}
+  .hero-role{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2vw,1.5rem);font-weight:300;font-style:italic;color:var(--text2);margin-bottom:2rem;}
+  .hero-desc{font-size:0.93rem;line-height:1.85;color:var(--text2);max-width:440px;margin-bottom:2.5rem;}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{padding:0.85rem 2rem;background:var(--teal);color:var(--bg);border:none;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background 0.2s,transform 0.15s;}
+  .btn-primary:hover{background:var(--teal2);transform:translateY(-2px);}
+  .btn-outline{padding:0.85rem 2rem;background:transparent;color:var(--teal);border:1px solid var(--border2);border-radius:2px;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all 0.2s;}
+  .btn-outline:hover{background:rgba(42,191,174,0.1);transform:translateY(-2px);}
+  .hero-visual{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;}
+  .avatar-wrap{position:relative;display:inline-block;}
+  .avatar-ring{width:320px;height:320px;border-radius:50%;border:1px solid rgba(42,191,174,0.2);display:flex;align-items:center;justify-content:center;animation:spin-slow 24s linear infinite;}
+  .avatar-ring::before{content:'';position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(42,191,174,0.1);}
+  @keyframes spin-slow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .avatar-inner{width:250px;height:250px;border-radius:50%;background:linear-gradient(145deg,#0E2A3D 0%,#071118 100%);border:1px solid rgba(42,191,174,0.3);display:flex;align-items:center;justify-content:center;animation:spin-slow 24s linear infinite reverse;}
+  .avatar-initials{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;color:var(--teal);letter-spacing:0.08em;}
+  .hero-stats{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);display:flex;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+  .stat-pill{padding:0.65rem 1.3rem;background:var(--bg2);text-align:center;}
+  .stat-pill strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--teal);line-height:1;}
+  .stat-pill span{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);}
+  section{position:relative;z-index:1;}
+  .section-wrap{max-width:1100px;margin:0 auto;padding:6rem 2rem;}
+  .section-label{display:flex;align-items:center;gap:1rem;margin-bottom:3rem;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  .section-num{font-size:0.68rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--teal);}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--heading);line-height:1.2;}
+  .section-title em{font-style:italic;color:var(--teal);}
+  .about-bg{background:var(--bg2);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+  .about-text p{font-size:0.93rem;line-height:1.9;color:var(--text2);margin-bottom:1.2rem;}
+  .about-highlights{display:flex;flex-direction:column;gap:1rem;}
+  .highlight-card{padding:1.3rem 1.5rem;background:var(--bg3);border-left:2px solid var(--teal);border-radius:0 3px 3px 0;}
+  .highlight-card h4{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-bottom:0.35rem;}
+  .highlight-card p{font-size:0.87rem;color:var(--text2);line-height:1.6;}
+  .exp-list{display:flex;flex-direction:column;}
+  .exp-item{display:grid;grid-template-columns:180px 1fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--border);}
+  .exp-item:first-child{border-top:1px solid var(--border);}
+  .exp-date{font-size:0.75rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);padding-top:0.2rem;line-height:1.7;}
+  .exp-content h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--heading);margin-bottom:0.25rem;}
+  .exp-company{font-size:0.78rem;color:var(--teal);font-weight:500;letter-spacing:0.06em;margin-bottom:1rem;}
+  .exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+  .exp-bullets li{font-size:0.88rem;color:var(--text2);line-height:1.75;padding-left:1.3rem;position:relative;}
+  .exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:0.78rem;top:0.1rem;}
+  .skills-bg{background:var(--bg2);}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+  .skill-card{padding:1.8rem;background:var(--bg3);border:1px solid var(--border);border-radius:4px;transition:transform 0.2s,border-color 0.2s;}
+  .skill-card:hover{transform:translateY(-3px);border-color:var(--border2);}
+  .skill-icon{width:38px;height:38px;border-radius:8px;background:rgba(42,191,174,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.1rem;}
+  .skill-card h4{font-size:0.72rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem;}
+  .skill-card p{font-size:0.86rem;color:var(--text2);line-height:1.75;}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2rem;}
+  .project-card{background:var(--bg2);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:transform 0.25s,border-color 0.25s;}
+  .project-card:hover{transform:translateY(-5px);border-color:var(--border2);}
+  .project-header{padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(42,191,174,0.05) 0%,transparent 100%);}
+  .project-tag{display:inline-block;padding:0.22rem 0.75rem;background:rgba(42,191,174,0.1);color:var(--teal);font-size:0.68rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;border-radius:2px;margin-bottom:0.8rem;}
+  .project-card h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--heading);line-height:1.3;margin-bottom:0.4rem;}
+  .project-sub{font-size:0.78rem;color:var(--text3);}
+  .project-body{padding:1.5rem 2rem 2rem;}
+  .project-body p{font-size:0.87rem;line-height:1.8;color:var(--text2);}
+  .edu-bg{background:var(--bg2);}
+  .edu-card{display:grid;grid-template-columns:1fr auto;align-items:start;gap:2rem;padding:2.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:4px;margin-bottom:1.5rem;}
+  .edu-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--heading);margin-bottom:0.3rem;}
+  .edu-school{font-size:0.82rem;color:var(--teal);font-weight:500;margin-bottom:0.8rem;}
+  .edu-details{font-size:0.83rem;color:var(--text2);line-height:1.7;}
+  .edu-badge{padding:0.6rem 1.3rem;background:rgba(42,191,174,0.07);border:1px solid var(--border2);border-radius:3px;text-align:center;white-space:nowrap;}
+  .edu-badge strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--teal);line-height:1;}
+  .edu-badge span{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);}
+  .cert-list{display:flex;flex-direction:column;gap:0.9rem;}
+  .cert-item{display:flex;align-items:center;gap:1.2rem;padding:1.1rem 1.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:4px;transition:border-color 0.2s;}
+  .cert-item:hover{border-color:var(--border2);}
+  .cert-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+  .cert-item p{font-size:0.9rem;color:var(--text2);line-height:1.5;}
+  .cert-item p strong{color:var(--heading);font-weight:500;display:block;font-size:0.93rem;}
+  .contact-bg{background:var(--bg2);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+  .contact-left p{font-size:0.93rem;line-height:1.9;color:var(--text2);margin-bottom:2rem;}
+  .contact-links{display:flex;flex-direction:column;gap:0.9rem;}
+  .contact-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.4rem;background:var(--bg3);border:1px solid var(--border);border-radius:4px;text-decoration:none;color:var(--text);font-size:0.88rem;transition:border-color 0.2s,background 0.2s;}
+  .contact-link:hover{background:rgba(42,191,174,0.06);border-color:var(--border2);}
+  .contact-link-icon{width:34px;height:34px;border-radius:6px;background:rgba(42,191,174,0.12);display:flex;align-items:center;justify-content:center;font-size:0.95rem;color:var(--teal);flex-shrink:0;font-weight:500;}
+  .contact-link-text strong{display:block;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-bottom:0.15rem;}
+  .contact-link-text span{font-size:0.86rem;color:var(--text2);}
+  .contact-right{padding:2.2rem;background:var(--bg3);border:1px solid var(--border);border-radius:4px;}
+  .contact-right h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--heading);margin-bottom:0.35rem;}
+  .contact-right>p{font-size:0.8rem;color:var(--text3);margin-bottom:1.8rem;}
+  .form-field{margin-bottom:1rem;}
+  .form-field input,.form-field textarea{width:100%;padding:0.85rem 1rem;background:var(--bg2);border:1px solid var(--border);border-radius:3px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.86rem;outline:none;transition:border-color 0.2s;resize:none;}
+  .form-field input::placeholder,.form-field textarea::placeholder{color:var(--text3);}
+  .form-field input:focus,.form-field textarea:focus{border-color:var(--teal);}
+  footer{background:var(--bg);border-top:1px solid var(--border);text-align:center;padding:2rem;}
+  footer p{font-size:0.75rem;color:var(--text3);letter-spacing:0.08em;}
+  footer span{color:var(--teal);}
+  .fade-up{opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease;}
+  .fade-up.visible{opacity:1;transform:translateY(0);}
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem;} .nav-links{display:none;}
+    .hero{grid-template-columns:1fr;padding:8rem 1.5rem 4rem;text-align:center;}
+    .hero-visual{display:none;} .hero-desc{margin:0 auto 2rem;} .hero-cta{justify-content:center;}
+    .section-wrap{padding:4rem 1.5rem;}
+    .about-grid,.exp-item,.contact-grid{grid-template-columns:1fr;gap:2rem;}
+    .edu-card{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#top" class="nav-logo">Liza Aneja</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-text fade-up">
+    <div class="hero-eyebrow">Available for opportunities</div>
+    <h1 class="hero-name">Liza<br><em>Aneja</em></h1>
+    <p class="hero-role">Data Analyst &amp; Marketing Intelligence</p>
+    <p class="hero-desc">Detail-oriented analyst passionate about transforming raw data into clear, actionable insights. Skilled in Excel, Google Analytics, performance reporting, and KPI tracking.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#projects" class="btn-outline">View Work</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-up">
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <span class="avatar-initials">LA</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>7.0</strong><span>CGPA</span></div>
+        <div class="stat-pill"><strong>100+</strong><span>Records/Day</span></div>
+        <div class="stat-pill"><strong>3+</strong><span>Certifications</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-bg" id="about">
+  <div class="section-wrap">
+    <div class="section-label fade-up"><span class="section-num">01 — About</span></div>
+    <h2 class="section-title fade-up">Turning data into<br><em>decisions</em></h2><br/><br/>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>I'm a B.Tech Computer Science graduate from Chandigarh University with a strong foundation in data analysis, backend operations, and performance reporting. I thrive at the intersection of data and strategy — translating numbers into narratives that drive smarter decisions.</p>
+        <p>My professional experience at Valmara Globals involved managing 100+ customer records daily for an international Australian client base, working across time zones with precision and consistency.</p>
+        <p>I'm proficient in Microsoft Excel, Google Analytics, SQL fundamentals, and marketing report generation — and constantly deepening my expertise in data visualisation and business intelligence.</p>
+      </div>
+      <div class="about-highlights fade-up">
+        <div class="highlight-card"><h4>Location</h4><p>Fazilka, Punjab, India — Open to remote &amp; relocation</p></div>
+        <div class="highlight-card"><h4>Education</h4><p>B.Tech CSE — Chandigarh University, 2025</p></div>
+        <div class="highlight-card"><h4>Focus Areas</h4><p>Data Analysis · Marketing Reports · Web Analytics · KPI Tracking · List Management</p></div>
+        <div class="highlight-card"><h4>Languages</h4><p>English · Hindi · Punjabi</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-label fade-up"><span class="section-num">02 — Experience</span></div>
+    <h2 class="section-title fade-up">Where I've<br><em>contributed</em></h2><br/><br/>
+    <div class="exp-list">
+      <div class="exp-item fade-up">
+        <div class="exp-date">May 2025<br/>Aug 2025</div>
+        <div class="exp-content">
+          <h3>Data Entry &amp; Operations Executive</h3>
+          <div class="exp-company">Valmara Globals · International Client Operations</div>
+          <ul class="exp-bullets">
+            <li>Processed and maintained 100+ customer records daily with strong focus on data accuracy and integrity</li>
+            <li>Managed end-to-end backend data entry operations for an international Australian client base</li>
+            <li>Executed structured data management workflows ensuring consistent formatting and error-free record keeping</li>
+            <li>Operated across cross-timezone environments, delivering within Australian business hours (IST 05:00–14:00)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills-bg" id="skills">
+  <div class="section-wrap">
+    <div class="section-label fade-up"><span class="section-num">03 — Skills</span></div>
+    <h2 class="section-title fade-up">Tools &amp; <em>expertise</em></h2><br/><br/>
+    <div class="skills-grid">
+      <div class="skill-card fade-up"><div class="skill-icon">📊</div><h4>Data Analysis</h4><p>Data cleaning, trend analysis, pivot tables, KPI tracking, and insight-driven reporting.</p></div>
+      <div class="skill-card fade-up"><div class="skill-icon">📈</div><h4>Excel &amp; Sheets</h4><p>Microsoft Excel (Intermediate–Advanced), Google Sheets, charts, dashboards, and data visualisation.</p></div>
+      <div class="skill-card fade-up"><div class="skill-icon">🗄️</div><h4>SQL</h4><p>SELECT, WHERE, GROUP BY, JOINs, and aggregate functions for structured data querying.</p></div>
+      <div class="skill-card fade-up"><div class="skill-icon">🔍</div><h4>Google Analytics</h4><p>Traffic analysis, campaign tracking, audience reports, and behaviour insights.</p></div>
+      <div class="skill-card fade-up"><div class="skill-icon">📋</div><h4>Marketing Reports</h4><p>Performance reporting, list management, campaign analysis, and marketing intelligence.</p></div>
+      <div class="skill-card fade-up"><div class="skill-icon">🌐</div><h4>Web Technologies</h4><p>HTML &amp; CSS for website structure understanding, web research, and front-end familiarity.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-label fade-up"><span class="section-num">04 — Projects</span></div>
+    <h2 class="section-title fade-up">Selected <em>work</em></h2><br/><br/>
+    <div class="projects-grid">
+      <div class="project-card fade-up">
+        <div class="project-header"><span class="project-tag">Data Analysis</span><h3>Excel Data Analysis Project</h3><p class="project-sub">Self-Initiated · 2025</p></div>
+        <div class="project-body"><p>Performed exploratory data analysis on a real-world dataset using Microsoft Excel. Built pivot tables, trend charts, and interactive dashboards to visualise key performance metrics and surface actionable insights from raw data.</p></div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-header"><span class="project-tag">Research</span><h3>Cyber Threat Mitigation Using Big Data Analytics</h3><p class="project-sub">Chandigarh University · 2024–2025</p></div>
+        <div class="project-body"><p>Authored a college-level academic paper on applying Big Data Analytics (BDA) to real-time cyber threat detection. Conducted structured literature review, synthesised data findings, and presented research at college review level.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="edu-bg" id="education">
+  <div class="section-wrap">
+    <div class="section-label fade-up"><span class="section-num">05 — Education &amp; Certifications</span></div>
+    <h2 class="section-title fade-up">Academic <em>background</em></h2><br/><br/>
+    <div class="edu-card fade-up">
+      <div>
+        <h3>B.Tech — Computer Science &amp; Engineering</h3>
+        <div class="edu-school">Chandigarh University · Graduated June 2025</div>
+        <div class="edu-details">Relevant Coursework: Data Structures · Database Management Systems · Statistics · Computer Networks</div>
+      </div>
+      <div class="edu-badge"><strong>7.0</strong><span>CGPA</span></div>
+    </div>
+    <br/>
+    <div class="cert-list">
+      <div class="cert-item fade-up"><div class="cert-dot"></div><p><strong>Google Analytics Certification</strong>Google Skillshop · 2025</p></div>
+      <div class="cert-item fade-up"><div class="cert-dot"></div><p><strong>Introduction to Data Science &amp; Analytics</strong>Kaggle · 2025</p></div>
+      <div class="cert-item fade-up"><div class="cert-dot"></div><p><strong>Excel for Data Analytics</strong>Simplilearn / Great Learning · 2025</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-bg" id="contact">
+  <div class="section-wrap">
+    <div class="section-label fade-up"><span class="section-num">06 — Contact</span></div>
+    <h2 class="section-title fade-up">Let's <em>connect</em></h2><br/><br/>
+    <div class="contact-grid">
+      <div class="contact-left fade-up">
+        <p>Open to full-time roles, internships, and freelance projects in data analysis and marketing intelligence. Feel free to reach out — I'd love to hear from you.</p>
+        <div class="contact-links">
+          <a href="mailto:lizaaaneja22@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉</div>
+            <div class="contact-link-text"><strong>Email</strong><span>lizaaaneja22@gmail.com</span></div>
+          </a>
+          <a href="https://www.linkedin.com/in/lizaaaneja" target="_blank" class="contact-link">
+            <div class="contact-link-icon">in</div>
+            <div class="contact-link-text"><strong>LinkedIn</strong><span>linkedin.com/in/lizaaaneja</span></div>
+          </a>
+          <a href="tel:7087605122" class="contact-link">
+            <div class="contact-link-icon">☎</div>
+            <div class="contact-link-text"><strong>Phone</strong><span>70876-05122</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right fade-up">
+        <h3>Send a message</h3>
+        <p>I typically respond within 24 hours.</p>
+        <div class="form-field"><input type="text" placeholder="Your name" /></div>
+        <div class="form-field"><input type="email" placeholder="Your email" /></div>
+        <div class="form-field"><textarea rows="4" placeholder="Your message"></textarea></div>
+        <button class="btn-primary" style="width:100%;border-radius:3px;cursor:pointer;">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built with care · <span>Liza Aneja</span> · 2025</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*80); });
+  },{threshold:0.1});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
